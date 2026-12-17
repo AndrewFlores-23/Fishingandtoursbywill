@@ -5,7 +5,8 @@ import { readFile, stat } from "node:fs/promises";
 import { dirname, extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..", "_site");
+/* Segundo argumento opcional: la carpeta a servir (por ejemplo `_proximamente`). */
+const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..", process.argv[3] || "_site");
 const PUERTO = Number(process.argv[2]) || 8820;
 const TIPOS = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",

@@ -1,0 +1,103 @@
+/* Página «en construcción» de fishingandtoursbywill.com y su 404.
+   Mismos colores y tipos del sitio (Costa clara, colores del logo de Will). Sin JavaScript. */
+
+@font-face { font-family: "Outfit"; src: url("/fuentes/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fuentes/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fuentes/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --marino: #072B4C; --marino-2: #0D3A63; --acero: #446582; --celeste: #9FBCD1; --celeste-suave: #E4EDF4;
+  --papel: #FBF6EC; --oro: #D8B382; --oro-fuerte: #CDA26B; --bronce-tinta: #7F5A2B; --apagado: #46607A;
+  --f-titulo: "Outfit", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; background: var(--papel); color: var(--marino); font: 400 1.03rem/1.6 var(--f-texto); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--oro-fuerte); outline-offset: 3px; border-radius: 6px; }
+
+.pp { display: grid; place-items: center; padding: clamp(28px, 6vw, 64px) 20px clamp(20px, 4vw, 40px); }
+.pp-in { width: 100%; max-width: 680px; text-align: center; }
+.pp-in > * { margin: 0; }
+
+/* Rótulo con una olita a cada lado. */
+.pp-ceja { font: 600 .78rem/1.3 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--bronce-tinta); }
+.pp-ceja::before, .pp-ceja::after { content: ""; display: inline-block; width: 26px; height: 8px; margin-right: 10px; vertical-align: .06em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M1 5.500Q4.500 0 8 4T15 4T22 4T27 2.500'/%3E%3C/svg%3E") no-repeat center / contain; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M1 5.500Q4.500 0 8 4T15 4T22 4T27 2.500'/%3E%3C/svg%3E") no-repeat center / contain; }
+.pp-ceja::after { margin: 0 0 0 10px; transform: scaleX(-1); }
+.pp-ceja i { font-style: normal; }
+/* En celular no cabe en un renglón: el español baja a su propio renglón, bajo las olitas. */
+@media (max-width: 519px) {
+  .pp-ceja { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 4px; }
+  .pp-ceja i { display: none; }
+  .pp-ceja::after { order: 1; }
+  .pp-ceja span { order: 2; flex-basis: 100%; color: var(--acero); }
+}
+
+/* El logo de Will se llena como agua al abrir la página (una vez). */
+.pp-logo { --w: min(64vw, 320px); position: relative; width: var(--w); aspect-ratio: 3887 / 3723; margin: clamp(18px, 4vw, 30px) auto clamp(14px, 3vw, 24px); }
+.pp-logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pp-sombra { opacity: .13; }
+.pp-lleno { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 600' preserveAspectRatio='none'%3E%3Cpath d='M0 30Q50 0 100 30T200 30V600H0Z'/%3E%3C/svg%3E") repeat-x 0 var(--w) / calc(var(--w) * .8) calc(var(--w) * 2.4); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 600' preserveAspectRatio='none'%3E%3Cpath d='M0 30Q50 0 100 30T200 30V600H0Z'/%3E%3C/svg%3E") repeat-x 0 var(--w) / calc(var(--w) * .8) calc(var(--w) * 2.4); animation: pp-llenar 2.2s .35s cubic-bezier(.4, .1, .45, 1) both; }
+@keyframes pp-llenar {
+  from { -webkit-mask-position: 0 var(--w); mask-position: 0 var(--w); }
+  to { -webkit-mask-position: calc(var(--w) * -1.6) calc(var(--w) * -.2); mask-position: calc(var(--w) * -1.6) calc(var(--w) * -.2); }
+}
+
+h1 { font: 700 clamp(1.9rem, 1.2rem + 3.6vw, 3.1rem)/1.06 var(--f-titulo); letter-spacing: -.025em; text-wrap: balance; }
+.pp-es { color: var(--apagado); }
+.pp-in > .pp-es-titulo { margin-top: 8px; font: 600 clamp(1.1rem, .95rem + .8vw, 1.4rem)/1.2 var(--f-titulo); color: var(--acero); }
+.pp-in > .pp-texto { margin-top: 18px; max-width: 52ch; margin-inline: auto; text-wrap: pretty; }
+.pp-in > .pp-texto.pp-es { margin-top: 6px; font-size: .97rem; }
+
+/* Botones redondos, como en el sitio. El oro es el único acento: WhatsApp. */
+.pp-acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px !important; }
+.pp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 12px 22px; border: 1.5px solid var(--marino); border-radius: 999px; font: 600 .97rem/1.1 var(--f-texto); text-decoration: none; transition: background-color .18s, color .18s, transform .18s; }
+.pp-btn svg { width: 20px; height: 20px; flex: none; }
+.pp-btn:hover { background: var(--marino); color: #fff; }
+.pp-btn:active { transform: translateY(1px); }
+.pp-btn-oro { border-color: var(--oro); background: var(--oro); }
+.pp-btn-oro:hover { border-color: var(--oro-fuerte); background: var(--oro-fuerte); color: var(--marino); }
+.pp-btn-marino { background: var(--marino); color: #fff; }
+.pp-btn-marino:hover { background: var(--marino-2); }
+.pp-volver { margin-top: 24px !important; }
+.pp-volver + .pp-acciones { margin-top: 12px !important; }
+@media (max-width: 479px) { .pp-btn-oro { width: 100%; } }
+
+/* 404: el «0» es un ojo de buey con el pez gallo adentro y agua al fondo. */
+.pp-404 { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 2vw, 16px); margin: clamp(18px, 4vw, 30px) 0 clamp(12px, 3vw, 22px) !important; font: 800 clamp(6rem, 3rem + 20vw, 11.5rem)/.82 var(--f-titulo); letter-spacing: -.04em; }
+.pp-ojo { position: relative; display: grid; place-items: center; width: clamp(118px, 34vw, 196px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--celeste-suave); box-shadow: inset 0 0 0 clamp(7px, 1.6vw, 10px) var(--marino), inset 0 0 0 clamp(11px, 2.4vw, 15px) var(--oro), inset 0 10px 22px 12px rgba(7, 43, 76, .14); }
+.pp-ojo img { position: relative; z-index: 1; width: 66%; height: auto; margin-top: -8%; animation: pp-pez 5s ease-in-out infinite; }
+.pp-ojo i { position: absolute; left: -60%; right: -60%; bottom: 0; height: 40%; background: var(--celeste); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q50 -4 100 20T200 20V40H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 50% 100%; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q50 -4 100 20T200 20V40H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 50% 100%; animation: pp-agua 7s linear infinite; }
+@keyframes pp-pez { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5%) rotate(3deg); } }
+@keyframes pp-agua { to { transform: translateX(25%); } }
+
+/* Pie: el mar con el bote pasando, y el crédito. */
+.pp-pie { background: var(--marino); color: #fff; }
+.pp-mar { --t: clamp(260px, 40vw, 560px); position: relative; height: clamp(58px, 8vw, 96px); margin-top: -1px; overflow: hidden; background: var(--papel); }
+.pp-mar i { position: absolute; left: 0; bottom: -1px; width: calc(100% + var(--t)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q50 -4 100 20T200 20V40H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / var(--t) 100%; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q50 -4 100 20T200 20V40H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / var(--t) 100%; animation: pp-ola 24s linear infinite; }
+.pp-mar i:first-of-type { top: 0; background: var(--celeste); animation-direction: reverse; animation-duration: 34s; }
+.pp-mar i:last-of-type { --t: clamp(220px, 32vw, 460px); top: 38%; background: var(--marino); }
+@keyframes pp-ola { to { transform: translateX(calc(var(--t) * -1)); } }
+.pp-bote { position: absolute; left: 0; top: 4%; width: clamp(40px, 6vw, 58px); height: auto; color: var(--marino); animation: pp-navegar 46s linear infinite, pp-mecer 3.4s ease-in-out infinite; }
+@keyframes pp-navegar { from { left: -70px; } to { left: 100%; } }
+@keyframes pp-mecer { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(5px) rotate(3deg); } }
+
+.pp-credito { display: grid; justify-items: center; gap: 14px; padding: clamp(16px, 3vw, 26px) 20px 26px; text-align: center; }
+.pp-credito a { display: inline-flex; align-items: center; gap: 12px; padding: 8px 20px 8px 10px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; text-decoration: none; text-align: left; transition: background-color .18s, border-color .18s; }
+.pp-credito a:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .5); }
+.pp-credito img { width: 52px; height: 52px; }
+.pp-credito span { display: grid; gap: 3px; }
+.pp-credito small { font: 400 .76rem/1.25 var(--f-texto); color: rgba(255, 255, 255, .72); }
+.pp-credito small i { font-style: normal; }
+@media (max-width: 519px) { .pp-credito small i { display: none; } .pp-credito small span { display: block; } }
+.pp-credito b { font: 700 1.1rem/1 var(--f-titulo); letter-spacing: -.01em; }
+.pp-credito p { margin: 0; font-size: .8rem; color: rgba(255, 255, 255, .62); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-lleno { -webkit-mask: none; mask: none; animation: none; }
+  .pp-mar i, .pp-bote, .pp-ojo img, .pp-ojo i { animation: none; }
+  .pp-bote { left: 62%; }
+  .pp-btn { transition: none; }
+}

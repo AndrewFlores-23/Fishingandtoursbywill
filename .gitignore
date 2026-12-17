@@ -1,4 +1,5 @@
 _site/
+_proximamente/
 node_modules/
 .wrangler/
 .DS_Store

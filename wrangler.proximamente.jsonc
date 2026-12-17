@@ -1,0 +1,21 @@
+{
+  // Página «en construcción» del dominio principal, mientras el sitio de verdad se termina.
+  // Es lo que abre el QR de las tarjetas de Will. Solo archivos estáticos, armados por
+  // `npm run proximamente` en _proximamente/. Cualquier dirección que no exista muestra el 404.
+  // El día que el sitio se publique, este Worker se borra y el dominio pasa a wrangler.jsonc.
+  "name": "will-proximamente",
+  // Cuenta de Cloudflare de Will (donde está el dominio).
+  "account_id": "faa991295663d1a0d35875480178acc6",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "fishingandtoursbywill.com", "custom_domain": true },
+    { "pattern": "www.fishingandtoursbywill.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./_proximamente",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

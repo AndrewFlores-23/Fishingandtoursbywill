@@ -143,3 +143,20 @@ Sale del formulario que Will está llenando y de sus fotos:
 2. Agregar el dominio en `wrangler.jsonc` y la redirección de `www`.
 3. Probar el QR de las tarjetas y dar de alta el sitio en Google Search Console.
 4. Borrar el Worker `will-vista-previa`.
+
+## Página «en construcción» (dominio principal)
+
+Mientras el sitio se termina, `fishingandtoursbywill.com` y `www` muestran una sola página: el logo de Will
+llenándose, el aviso de que el sitio está en construcción (inglés con el español al lado), su WhatsApp, Instagram y
+Facebook, y el crédito de AW-RiseCR con su logo. Cualquier otra dirección muestra el 404 temático: el «0» es un ojo de
+buey con el pez gallo del logo. No usa JavaScript.
+
+- Plantilla: `src/plantillas/proximamente.mjs`. Estilos y logo de AW: `proximamente/`.
+- Armar: `npm run proximamente` (sale en `_proximamente/`). Ver en la computadora: `npm run vista:proximamente`
+  (http://127.0.0.1:8821).
+- Publicar: `wrangler deploy --config wrangler.proximamente.jsonc` (Worker `will-proximamente`, cuenta de Will).
+- Esta página sí se deja ver por Google (`index, follow`); la vista previa del sitio sigue en `preview.` con noindex.
+- El día que el sitio salga al público: se borra el Worker `will-proximamente` y el dominio pasa a `wrangler.jsonc`.
+- Cloudflare intenta poner su medidor de visitas (Web Analytics) y la política de seguridad lo bloquea. Si se quieren
+  contar las visitas, hay que permitirlo en `tools/proximamente.mjs` (`script-src` y `connect-src`).
+
