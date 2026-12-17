@@ -1,0 +1,9 @@
+Fotos de MUESTRA de Unsplash (licencia de Unsplash: uso comercial gratis; https://unsplash.com/license).
+Van solo mientras llegan las fotos reales de Will.
+
+atardecer.jpg  https://images.unsplash.com/photo-1604064412467-af16406b5ba5
+surf.jpg       https://images.unsplash.com/photo-1502933691298-84fc14542831
+barbacoa.jpg   https://images.unsplash.com/photo-1530543080725-3bb810c45165
+
+El video de la portada (estatico/video/portada-*) es un montaje de estas tres fotos,
+hecho con tools/montaje-de-muestra.sh.

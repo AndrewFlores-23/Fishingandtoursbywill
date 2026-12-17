@@ -1,0 +1,17 @@
+{
+  // Publicación definitiva en fishingandtoursbywill.com (Cloudflare Workers, solo archivos
+  // estáticos: los arma `npm run build` en _site/). TODAVÍA NO SE USA: la web sale al público
+  // cuando Will apruebe y `publicado` pase a true en src/config.mjs. Ese día se agrega aquí el
+  // dominio (routes con custom_domain) y la redirección de www.
+  "name": "fishing-and-tours-by-will",
+  "compatibility_date": "2026-12-01",
+  // El Worker solo corre para los videos (Safari los pide por partes); lo demás va directo.
+  "main": "worker/video.js",
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/video/*"]
+  }
+}

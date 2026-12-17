@@ -1,0 +1,22 @@
+{
+  // Enlace de vista previa para Will: https://preview.fishingandtoursbywill.com
+  // Mismo sitio que arma `npm run build` con `publicado: false` (noindex en cada página, en las
+  // cabeceras y en robots.txt). Se sube con:
+  //   npm run build && npx wrangler deploy --config wrangler.vista-previa.jsonc
+  // Cuando la web salga al público en el dominio principal, este Worker se borra.
+  "name": "will-vista-previa",
+  "account_id": "faa991295663d1a0d35875480178acc6",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "preview.fishingandtoursbywill.com", "custom_domain": true }],
+  // El Worker solo corre para los videos (Safari los pide por partes); lo demás va directo.
+  "main": "worker/video.js",
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/video/*"]
+  }
+}

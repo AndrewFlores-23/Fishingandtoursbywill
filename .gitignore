@@ -1,0 +1,6 @@
+_site/
+node_modules/
+.wrangler/
+.DS_Store
+# Originales pesados: se guardan aparte, no en el repo
+marca/video/
