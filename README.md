@@ -23,9 +23,20 @@ npm run vista
 
 y abrir http://127.0.0.1:8820.
 
-## Vista previa para Will
+## Vista previa para Will (enlace secreto)
 
-https://preview.fishingandtoursbywill.com (inglés) y `/es/` (español). Es un Worker aparte (`will-vista-previa`) en la cuenta de Cloudflare de Will, con `noindex` en cada página, en las cabeceras y en `robots.txt`. Para actualizarla:
+El sitio en construcción está en `preview.fishingandtoursbywill.com`, con llave: solo abre entrando por el enlace
+secreto `https://preview.fishingandtoursbywill.com/entrar/<llave>`. Ese enlace guarda una galleta en el navegador
+(180 días) y pasa al inicio; desde ahí se navega normal (`/` inglés, `/es/` español) y al recargar se ve lo último
+publicado. Sin la galleta, cualquier dirección manda a la página pública «en construcción» del dominio principal.
+
+- El candado es `worker/vista-previa.js`. La llave **no está en este repositorio**: es el secreto `LLAVE` del Worker
+  `will-vista-previa` (cuenta de Cloudflare de Will). En la Mac de Andrew quedó guardada en el Llavero como
+  `will-vista-previa-llave`.
+- Para cambiar la llave (el enlace anterior deja de servir): `npx wrangler secret put LLAVE --config wrangler.vista-previa.jsonc`.
+- Además lleva `noindex` en cada página, en las cabeceras y en `robots.txt`.
+
+Para actualizar lo que ve Will:
 
 ```bash
 npm run build

@@ -1,5 +1,7 @@
 {
-  // Enlace de vista previa para Will: https://preview.fishingandtoursbywill.com
+  // Vista previa para Will, con llave: solo abre por el enlace secreto
+  //   https://preview.fishingandtoursbywill.com/entrar/<llave>
+  // La llave es el secreto LLAVE del Worker (no va en el repositorio); ver worker/vista-previa.js.
   // Mismo sitio que arma `npm run build` con `publicado: false` (noindex en cada página, en las
   // cabeceras y en robots.txt). Se sube con:
   //   npm run build && npx wrangler deploy --config wrangler.vista-previa.jsonc
@@ -10,13 +12,13 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "preview.fishingandtoursbywill.com", "custom_domain": true }],
-  // El Worker solo corre para los videos (Safari los pide por partes); lo demás va directo.
-  "main": "worker/video.js",
+  // El Worker corre en todas las direcciones para pedir la llave (y cortar los videos por partes).
+  "main": "worker/vista-previa.js",
   "assets": {
     "directory": "./_site",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/video/*"]
+    "run_worker_first": true
   }
 }
