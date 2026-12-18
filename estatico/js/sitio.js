@@ -19,34 +19,57 @@
   var botonMenu = d.querySelector("[data-menu]");
   var menu = d.getElementById("menu-cel");
   if (botonMenu && menu) {
-    var cerrarMenu = function () {
+    // El menú entra y sale con una transición (sitio.css). Se muestra, y enseguida recibe
+    // `.visible` para que la entrada arranque desde su estado inicial; al cerrar se le quita y se
+    // esconde cuando la salida termina. `abierto` dice lo que la persona pidió, aunque la salida
+    // siga en pantalla: así un toque a media animación la devuelve sin saltos.
+    var abierto = false;
+    var espera = 0;
+    var esconder = function () {
+      clearTimeout(espera);
+      if (abierto) return;
       menu.hidden = true;
       if (cab) cab.classList.remove("abierto");
+    };
+    var cerrarMenu = function () {
+      if (!abierto) return;
+      abierto = false;
+      menu.classList.remove("visible");
       botonMenu.setAttribute("aria-expanded", "false");
       botonMenu.setAttribute("aria-label", botonMenu.dataset.abrir);
+      clearTimeout(espera);
+      if (menosMovimiento) return esconder();
+      espera = setTimeout(esconder, 400);   // por si `transitionend` no llega
     };
-    botonMenu.addEventListener("click", function () {
-      if (!menu.hidden) return cerrarMenu();
+    var abrirMenu = function () {
+      abierto = true;
+      clearTimeout(espera);
       menu.hidden = false;
       if (cab) cab.classList.add("abierto");
       botonMenu.setAttribute("aria-expanded", "true");
       botonMenu.setAttribute("aria-label", botonMenu.dataset.cerrar);
+      void menu.offsetWidth;                // el navegador toma el estado inicial antes de animar
+      menu.classList.add("visible");
+    };
+    menu.addEventListener("transitionend", function (e) {
+      if (e.target === menu && e.propertyName === "transform") esconder();
+    });
+    botonMenu.addEventListener("click", function () {
+      if (abierto) cerrarMenu(); else abrirMenu();
     });
     menu.addEventListener("click", function (e) { if (e.target.closest("a")) cerrarMenu(); });
-    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { cerrarMenu(); botonMenu.focus(); } });
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && abierto) { cerrarMenu(); botonMenu.focus(); } });
   }
 
   /* --- Video de fondo de la portada ---
      La foto es lo que cuenta para la velocidad: el video se pide después de que la página
      terminó de cargar, en el tamaño de la pantalla (celular o computadora), y no se pide si la
      persona pidió menos movimiento o tiene el ahorro de datos activado. Se pausa cuando sale de
-     la pantalla y con el botón. */
+     la pantalla. */
   var video = d.querySelector("[data-video]");
-  var botonVideo = d.querySelector("[data-video-boton]");
   var conexion = navigator.connection || {};
   var lenta = conexion.saveData || /(^|-)2g$/.test(conexion.effectiveType || "");
   if (video && !menosMovimiento && !lenta) {
-    var pausadoAMano = false;
     var empezar = function () {
       var base = video.dataset.base + (window.matchMedia("(max-width: 700px)").matches ? "-cel" : "-720");
       [["webm", 'video/webm; codecs="vp9"'], ["mp4", "video/mp4"]].forEach(function (f) {
@@ -57,7 +80,6 @@
       });
       video.addEventListener("playing", function () {
         video.classList.add("lista");
-        if (botonVideo) botonVideo.hidden = false;
       }, { once: true });
       video.load();
       var p = video.play();
@@ -65,20 +87,11 @@
 
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (v) {
-          if (pausadoAMano) return;
           if (v[0].isIntersecting) { var q = video.play(); if (q && q.catch) q.catch(function () {}); }
           else video.pause();
         }, { threshold: 0.15 }).observe(video);
       }
     };
-    if (botonVideo) {
-      botonVideo.addEventListener("click", function () {
-        pausadoAMano = !video.paused;
-        if (video.paused) video.play(); else video.pause();
-        botonVideo.classList.toggle("en-pausa", pausadoAMano);
-        botonVideo.setAttribute("aria-label", pausadoAMano ? botonVideo.dataset.reanudar : botonVideo.dataset.pausar);
-      });
-    }
     var despues = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(empezar); };
     if (d.readyState === "complete") despues(); else window.addEventListener("load", despues, { once: true });
   }
@@ -167,9 +180,89 @@
     pintar();
   }
 
+  /* --- Videos de las redes («Sobre Will») ---
+     Cada red tiene su fila de videos (scroll nativo con imán); aquí van solo las flechas. Los
+     videos vienen ya escritos en la página; al acercarse la sección se pide /redes.json y, si
+     trae una tanda más nueva, se vuelven a pintar con el molde <template data-clip>. Así los
+     videos nuevos de Will salen sin tocar el sitio. */
+  var redes = d.querySelector("[data-redes]");
+  if (redes) {
+    var filas = {};
+    Array.prototype.forEach.call(redes.querySelectorAll("[data-red]"), function (red) {
+      var fila = red.querySelector("[data-fila]");
+      var ant = red.querySelector("[data-anterior]");
+      var sig = red.querySelector("[data-siguiente]");
+      var pintarFila = function () {
+        var tope = fila.scrollWidth - fila.clientWidth;
+        ant.parentNode.hidden = tope <= 4;
+        ant.disabled = fila.scrollLeft <= 4;
+        sig.disabled = fila.scrollLeft >= tope - 4;
+      };
+      var moverFila = function (sentido) {
+        fila.scrollBy({ left: sentido * fila.clientWidth * 0.85, behavior: menosMovimiento ? "auto" : "smooth" });
+      };
+      ant.addEventListener("click", function () { moverFila(-1); });
+      sig.addEventListener("click", function () { moverFila(1); });
+      var filaEnCola = false;
+      fila.addEventListener("scroll", function () {
+        if (filaEnCola) return;
+        filaEnCola = true;
+        requestAnimationFrame(function () { filaEnCola = false; pintarFila(); });
+      }, { passive: true });
+      if ("ResizeObserver" in window) new ResizeObserver(pintarFila).observe(fila); else window.addEventListener("resize", pintarFila);
+      pintarFila();
+      filas[red.dataset.red] = { red: red, fila: fila, pintar: pintarFila };
+    });
+
+    var molde = redes.querySelector("template[data-clip]");
+    var idioma = d.documentElement.lang === "es" ? "es-CR" : "en-US";
+    var pintarRedes = function (datos) {
+      if (!datos || !datos.redes || !datos.actualizado || datos.actualizado === redes.dataset.actualizado) return;
+      Object.keys(filas).forEach(function (id) {
+        var videos = datos.redes[id];
+        if (!Array.isArray(videos)) return;
+        var nuevos = d.createDocumentFragment();
+        videos.slice(0, 8).forEach(function (v) {
+          /* Solo enlaces https y carátulas servidas por este mismo sitio. */
+          if (!v || !/^https:\/\//.test(v.url || "") || !/^\/(?!\/)/.test(v.img || "")) return;
+          var li = molde.content.firstElementChild.cloneNode(true);
+          var a = li.querySelector("a");
+          var texto = String(v.texto || "").slice(0, 140);
+          a.href = v.url;
+          a.setAttribute("aria-label", redes.dataset.ver + " " + filas[id].red.dataset.nombre + (texto ? ": " + texto : ""));
+          li.querySelector("img").src = v.img;
+          li.querySelector("b").textContent = texto;
+          var dia = /^(\d{4})-(\d{2})-(\d{2})/.exec(v.fecha || "");
+          if (dia) {
+            var t = li.querySelector("time");
+            t.dateTime = dia[0];
+            t.textContent = new Date(+dia[1], +dia[2] - 1, +dia[3]).toLocaleDateString(idioma, { month: "short", day: "numeric" });
+          }
+          nuevos.appendChild(li);
+        });
+        if (!nuevos.childNodes.length) return;
+        filas[id].fila.textContent = "";
+        filas[id].fila.appendChild(nuevos);
+        filas[id].fila.scrollLeft = 0;
+        filas[id].pintar();
+      });
+      redes.dataset.actualizado = datos.actualizado;
+    };
+    if (molde && window.fetch && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entradas, yo) {
+        if (!entradas[0].isIntersecting) return;
+        yo.disconnect();
+        fetch("/redes.json", { credentials: "same-origin" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(pintarRedes)
+          .catch(function () {});
+      }, { rootMargin: "600px 0px" }).observe(redes);
+    }
+  }
+
   /* --- Entradas suaves al bajar --- */
   if (!menosMovimiento && "IntersectionObserver" in window) {
-    var piezas = d.querySelectorAll(".enc, .grupos, .pesca, .pedidos > li, .sobre > *, .plan, .pasos > li, .faq details");
+    var piezas = d.querySelectorAll(".enc, .grupos, .pesca, .cata, .pedidos > li, .sobre-logo, .sobre-txt, .redes-enc, .red, .ficha, .plan, .pasos > li, .faq details");
     var ver = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
         if (!en.isIntersecting) return;

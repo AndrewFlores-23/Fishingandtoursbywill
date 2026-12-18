@@ -1,11 +1,26 @@
 /* Página de inicio. El orden de las secciones es el que se acordó con Will en el tablero del
    2026-12-14: qué es esto, si es de fiar, qué puedo hacer y cómo reservo. */
 import { SITIO } from "../config.mjs";
-import { META, PORTADA, RESERVA, CONFIANZA, GRUPOS, PESCA, PEDIDOS, SOBRE, PLAN, PASOS, PREGUNTAS } from "../contenido/inicio.mjs";
+import { META, PORTADA, RESERVA, CONFIANZA, GRUPOS, PESCA, CATAMARANES, PEDIDOS, SOBRE, PLAN, PASOS, PREGUNTAS } from "../contenido/inicio.mjs";
+import { REDES, LISTA_REDES, FICHA, MUESTRA } from "../contenido/redes.mjs";
 import { pagina, direccion } from "./base.mjs";
 import { esc, tx, raiz, whatsapp, foto, logo, ICONO } from "./util.mjs";
+import { moldesPlaya, playa } from "./playa.mjs";
 
 const estrellas = `<span class="estrellas" aria-hidden="true">${ICONO.estrella.repeat(5)}</span>`;
+
+/* El título de la portada, palabra por palabra: cada una entra por separado (ver «Entrada de la
+   portada» en sitio.css). `--i` es su turno. Las etiquetas del texto (el <em> de «Will.») se
+   conservan: la palabra animada es el propio <em>. */
+function porPalabras(html) {
+  return html
+    .split(" ")
+    .map((p, i) => {
+      const em = /^<em>(.*)<\/em>$/.exec(p);
+      return em ? `<em class="pal" style="--i:${i}">${em[1]}</em>` : `<span class="pal" style="--i:${i}">${p}</span>`;
+    })
+    .join(" ");
+}
 
 function portada(L) {
   return `<section class="portada" aria-labelledby="titulo-portada">
@@ -22,14 +37,13 @@ function portada(L) {
     <div class="cont">
       <div class="portada-texto" data-marea-texto>
         <p class="insignia">${estrellas}<b>${tx({ en: SITIO.google.nota, es: SITIO.google.nota.replace(".", ",") }, L)}</b> ${tx(PORTADA.insignia, L)}<span class="insignia-lugar"> · ${PORTADA.insigniaLugar}</span></p>
-        <h1 id="titulo-portada"><span class="ceja">${tx(PORTADA.ceja, L)}</span> ${tx(PORTADA.titulo, L)}</h1>
+        <h1 id="titulo-portada"><span class="ceja">${tx(PORTADA.ceja, L)}</span> ${porPalabras(tx(PORTADA.titulo, L))}</h1>
         <p class="portada-sub">${tx(PORTADA.sub, L)}</p>
         <div class="botones">
           <a class="btn btn-oro btn-grande" href="#tours">${tx(PORTADA.boton1, L)}</a>
           <a class="btn btn-claro btn-grande" href="#plan">${tx(PORTADA.boton2, L)}${ICONO.flecha}</a>
         </div>
       </div>
-      <button class="portada-pausa" type="button" hidden data-video-boton data-pausar="${esc(tx(PORTADA.pausar, L))}" data-reanudar="${esc(tx(PORTADA.reanudar, L))}" aria-label="${esc(tx(PORTADA.pausar, L))}"><span class="i-pausa">${ICONO.pausa}</span><span class="i-play">${ICONO.play}</span></button>
     </div>
   </div>
   <div class="cont">
@@ -54,7 +68,7 @@ function reserva(L) {
         <span>${ICONO.pin}${tx(RESERVA.tour, L)}</span>
         <select name="tour" data-tour>
           <optgroup label="${tx({ en: "Fishing · the Poseidon", es: "Pesca · el Poseidon" }, L)}">${pesca}</optgroup>
-          <optgroup label="Tours">${grupos}</optgroup>
+          <optgroup label="Tours"><option data-grupo="catamarans">${tx(CATAMARANES.ceja, L)}</option>${grupos}</optgroup>
           <option>${tx(RESERVA.sinDecidir, L)}</option>
         </select>
       </label>
@@ -123,6 +137,7 @@ function grupos(L) {
 
 function pesca(L) {
   return `<section class="sec sec-pesca" id="fishing" aria-labelledby="t-pesca">
+  ${playa("estrella", { x: 85, giro: 16, baja: -0.3 })}
   <div class="cont">
     <div class="pesca">
       <div class="pesca-logo">${logo("poseidon", { ancho: 420, alt: tx(PESCA.logoAlt, L) })}</div>
@@ -146,24 +161,58 @@ function pesca(L) {
 </section>`;
 }
 
+/* Catamarán al atardecer, a línea, con el mismo trazo que los íconos: visto de proa, con sus dos
+   cascos y el puente entre ellos (un velero de un casco no es un catamarán). El sol es lo único en oro. */
+const CATAMARAN = `<svg class="cata-dibujo" viewBox="0 0 320 236" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="cata-sol" d="M240 172a32 32 0 0 1 64 0M272 131v-9M243 143l-6-6M301 143l6-6"/><path d="M20 172h58" stroke-dasharray="2 9"/><path d="M160 146V28l15 6-15 6"/><path class="cata-vela" d="M168 50c28 22 42 50 46 86h-46z"/><path class="cata-vela" d="M152 58c-7 32-24 58-50 78h50z"/><path d="M126 166v-12a8 8 0 0 1 8-8h52a8 8 0 0 1 8 8v12"/><path d="M139 156h42" stroke-width="1.800"/><path d="M86 166h148M118 177h84"/><path d="M92 166v7c0 14 6 21 13 21s13-7 13-21v-7M202 166v7c0 14 6 21 13 21s13-7 13-21v-7"/><path d="M32 212q11-9 22 0t22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0" stroke-width="1.800"/><path d="M76 229q11-9 22 0t22 0 22 0 22 0 22 0 22 0 22 0" stroke-width="1.800" opacity=".55"/></svg>`;
+
+function catamaranes(L) {
+  return `<section class="sec sec-cata" id="catamarans" aria-labelledby="t-cata">
+  <div class="cont">
+    <div class="cata">
+      <div class="cata-txt">
+        ${encabezado(CATAMARANES, L, { id: "t-cata" })}
+        <a class="btn btn-marino btn-grande" href="#book" data-elegir="catamarans">${tx(CATAMARANES.boton, L)}${ICONO.flecha}</a>
+        <p class="cata-pronto">${tx(CATAMARANES.pronto, L)}</p>
+      </div>
+      ${CATAMARAN}
+    </div>
+  </div>
+</section>`;
+}
+
 function pedidos(L) {
   const nombreGrupo = (id) => tx(GRUPOS.lista.find((g) => g.id === id).nombre, L);
   const mensaje = (t) => tx({ en: `Hi Will! I'd like to ask about this tour: ${t}.`, es: `¡Hola Will! Quiero consultar por este tour: ${t}.` }, L);
-  return `<section class="sec" aria-labelledby="t-pedidos">
-  <div class="cont">
-    ${encabezado(PEDIDOS, L, { id: "t-pedidos" })}
-    <ol class="pedidos">
-      ${PEDIDOS.lista
-        .map(
-          (t, i) => `<li>
-        <a href="${whatsapp(mensaje(tx(t.nombre, L)))}" target="_blank" rel="noopener">
+  const fila = (t, i) => {
+    const enlace = `href="${whatsapp(mensaje(tx(t.nombre, L)))}" target="_blank" rel="noopener"`;
+    /* El primero del ranking sale grande, con su foto. */
+    if (i === 0) {
+      return `<li class="pedido-uno">
+        <a ${enlace}>
+          ${t.foto ? foto(t.foto, { alt: tx(t.alt, L), sizes: "(min-width: 860px) 480px, 92vw", posicion: t.posicion }) : ""}
+          <span class="pedido-sello">${ICONO.estrella}${tx(PEDIDOS.primero, L)}</span>
+          <span class="pedido-cuerpo">
+            <small>${nombreGrupo(t.grupo)}</small>
+            <b>${tx(t.nombre, L)}</b>
+            <span class="btn btn-oro">${tx(PEDIDOS.pedir, L)}${ICONO.flecha}</span>
+          </span>
+        </a>
+      </li>`;
+    }
+    return `<li>
+        <a class="pedido" ${enlace}>
           <span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
           <span class="pedido-txt"><b>${tx(t.nombre, L)}</b><small>${nombreGrupo(t.grupo)}</small></span>
           <span class="pedido-ir">${tx(PEDIDOS.pedir, L)}${ICONO.flecha}</span>
         </a>
-      </li>`
-        )
-        .join("\n      ")}
+      </li>`;
+  };
+  return `<section class="sec" id="popular" aria-labelledby="t-pedidos">
+  ${playa("concha", { x: 6, giro: -18, talla: 0.9, baja: 0.5 })}
+  <div class="cont">
+    ${encabezado(PEDIDOS, L, { id: "t-pedidos" })}
+    <ol class="pedidos">
+      ${PEDIDOS.lista.map(fila).join("\n      ")}
     </ol>
   </div>
 </section>`;
@@ -171,23 +220,95 @@ function pedidos(L) {
 
 function sobre(L) {
   return `<section class="sec" id="about" aria-labelledby="t-sobre">
-  <div class="cont sobre">
-    <div class="sobre-logo">${logo("vertical", { ancho: 340, alt: tx(SOBRE.logoAlt, L) })}</div>
-    <div class="sobre-txt">
-      ${encabezado(SOBRE, L, { id: "t-sobre" })}
-      ${SOBRE.parrafos.map((p) => `<p>${tx(p, L)}</p>`).join("\n      ")}
+  ${playa("galleta", { x: 82, giro: 12, talla: 0.8 })}${playa("caracol", { x: 70, giro: 58, talla: 0.6, baja: 0.25 })}
+  <div class="cont">
+    <div class="sobre">
+      <div class="sobre-logo">${logo("vertical", { ancho: 340, alt: tx(SOBRE.logoAlt, L) })}</div>
+      <div class="sobre-txt">
+        ${encabezado(SOBRE, L, { id: "t-sobre" })}
+        ${SOBRE.parrafos.map((p) => `<p>${tx(p, L)}</p>`).join("\n        ")}
+      </div>
     </div>
-    <aside class="opiniones" aria-label="${tx({ en: "Google reviews", es: "Opiniones de Google" }, L)}">
-      <p class="opiniones-nota"><b>${tx(SOBRE.nota, L)}</b>${estrellas}</p>
-      <p class="opiniones-cuantas">${tx(SOBRE.opiniones, L)}</p>
-      <h3>${tx(SOBRE.temasTitulo, L)}</h3>
-      <ul class="temas">
-        ${SOBRE.temas.map((t) => `<li>${tx(t, L)}</li>`).join("\n        ")}
-      </ul>
-      <a class="btn btn-linea" href="${SITIO.google.url}" target="_blank" rel="noopener">${tx(SOBRE.boton, L)}${ICONO.flecha}</a>
-    </aside>
   </div>
+  ${redes(L)}
+  ${ficha(L)}
 </section>`;
+}
+
+/* Un video: carátula vertical que abre el video en su red. Sin dirección (cuenta todavía sin
+   confirmar) queda como imagen, sin enlace. sitio.js arma las mismas tarjetas con el molde
+   `<template data-clip>` cuando `/redes.json` trae videos nuevos. */
+function clip(v, red, L) {
+  const texto = v.texto || (MUESTRA.muestra ? tx(REDES.muestra, L) : "");
+  const dentro = `<img src="${v.img}" width="270" height="480" alt="" loading="lazy" decoding="async"><span class="clip-play">${ICONO.play}</span><span class="clip-pie"><b>${esc(texto)}</b><time${v.fecha ? ` datetime="${v.fecha}"` : ""}></time></span>`;
+  return v.url
+    ? `<li><a class="clip" href="${esc(v.url)}" target="_blank" rel="noopener" aria-label="${esc(`${tx(REDES.ver, L)} ${red.nombre}${texto ? `: ${texto}` : ""}`)}">${dentro}</a></li>`
+    : `<li><span class="clip">${dentro}</span></li>`;
+}
+
+/* «@usuario» a partir de la dirección del perfil. */
+const usuario = (url) => "@" + new URL(url).pathname.split("/").filter(Boolean)[0].replace(/^@/, "");
+
+function redes(L) {
+  /* Una red sin cuenta solo se muestra en la vista previa, para ver cómo queda la sección. */
+  const lista = LISTA_REDES.filter((r) => SITIO.redes[r.id] || !SITIO.publicado);
+  const panel = (r) => {
+    const perfil = SITIO.redes[r.id];
+    return `<article class="red" data-red="${r.id}" data-nombre="${r.nombre}">
+        <header class="red-cab">
+          <span class="red-icono">${ICONO[r.icono]}</span>
+          <div class="red-nombre"><h4>${r.nombre}</h4><p>${perfil ? usuario(perfil) : tx(REDES.pendiente, L)}</p></div>
+          <div class="red-flechas">
+            <button type="button" data-anterior aria-controls="clips-${r.id}" aria-label="${esc(tx(REDES.anterior, L))}">${ICONO.atras}</button>
+            <button type="button" data-siguiente aria-controls="clips-${r.id}" aria-label="${esc(tx(REDES.siguiente, L))}">${ICONO.flecha}</button>
+          </div>
+        </header>
+        <ul class="clips" id="clips-${r.id}" data-fila tabindex="-1">
+          ${MUESTRA.redes[r.id].map((v) => clip(v, r, L)).join("\n          ")}
+        </ul>
+        ${perfil ? `<a class="red-seguir" href="${perfil}" target="_blank" rel="noopener">${tx(REDES.seguir, L)} ${r.nombre}${ICONO.flecha}</a>` : ""}
+      </article>`;
+  };
+  return `<div class="cont">
+    <div class="redes" data-redes data-actualizado="${MUESTRA.actualizado}" data-ver="${esc(tx(REDES.ver, L))}">
+      <header class="redes-enc">
+        <p class="ceja">${tx(REDES.ceja, L)}</p>
+        <h3>${tx(REDES.titulo, L)}</h3>
+        <p>${tx(REDES.intro, L)}</p>
+      </header>
+      <div class="redes-rejilla">
+      ${lista.map(panel).join("\n      ")}
+      </div>
+      <template data-clip><li><a class="clip" target="_blank" rel="noopener"><img width="270" height="480" alt="" loading="lazy" decoding="async"><span class="clip-play">${ICONO.play}</span><span class="clip-pie"><b></b><time></time></span></a></li></template>
+    </div>
+  </div>`;
+}
+
+/* Ficha de Google: la nota, lo que más mencionan y la invitación a dejar una opinión. Es una
+   tarjeta propia con los enlaces directos, no el mapa ni el widget de Google. */
+function ficha(L) {
+  return `<div class="cont">
+    <aside class="ficha" aria-label="${esc(tx(FICHA.ceja, L))}">
+      <div class="ficha-datos">
+        <p class="ficha-lugar"><span>${ICONO.pin}</span><span><b>${esc(SITIO.nombre)}</b><small>${tx(FICHA.tipo, L)}</small></span></p>
+        <p class="opiniones-nota"><b>${tx(SOBRE.nota, L)}</b>${estrellas}</p>
+        <p class="opiniones-cuantas">${tx(SOBRE.opiniones, L)}</p>
+        <h3 class="ficha-rotulo">${tx(SOBRE.temasTitulo, L)}</h3>
+        <ul class="temas">
+          ${SOBRE.temas.map((t) => `<li>${tx(t, L)}</li>`).join("\n          ")}
+        </ul>
+      </div>
+      <div class="ficha-invita">
+        <p class="ceja">${tx(FICHA.ceja, L)}</p>
+        <h3>${tx(FICHA.titulo, L)}</h3>
+        <p>${tx(FICHA.texto, L)}</p>
+        <div class="botones">
+          <a class="btn btn-marino btn-grande" href="${SITIO.google.resena}" target="_blank" rel="noopener">${ICONO.estrella}${tx(FICHA.dejar, L)}</a>
+          <a class="btn btn-linea btn-grande" href="${SITIO.google.url}" target="_blank" rel="noopener">${tx(FICHA.leer, L)}${ICONO.flecha}</a>
+        </div>
+      </div>
+    </aside>
+  </div>`;
 }
 
 /* Rosa de los vientos: adorno de fondo de «Plan My Trip». Gira muy despacio mientras está a la vista. */
@@ -195,6 +316,7 @@ const ROSA = `<svg class="plan-rosa" viewBox="0 0 200 200" fill="none" stroke="c
 
 function plan(L) {
   return `<section class="sec" id="plan" aria-labelledby="t-plan">
+  ${playa("caracol", { x: 12, giro: -38, talla: 0.8 })}
   <div class="cont">
     <div class="plan" data-mar>
       ${ROSA}
@@ -215,6 +337,7 @@ const BOTE = `<svg class="rumbo-bote" viewBox="0 0 44 30" aria-hidden="true" foc
 
 function pasos(L) {
   return `<section class="sec" aria-labelledby="t-pasos">
+  ${playa("estrella", { x: 78, giro: -34, talla: 0.74 })}
   <div class="cont">
     ${encabezado(PASOS, L, { id: "t-pasos", centro: true })}
     <div class="rumbo" data-rumbo>
@@ -229,6 +352,7 @@ function pasos(L) {
 
 function preguntas(L) {
   return `<section class="sec" id="faq" aria-labelledby="t-faq">
+  ${playa("concha", { x: 9, giro: 22, talla: 0.85 })}${playa("galleta", { x: 21, giro: -20, talla: 0.5, baja: 0.3 })}
   <div class="cont cont-angosto">
     ${encabezado(PREGUNTAS, L, { id: "t-faq", centro: true })}
     <div class="faq">
@@ -309,6 +433,9 @@ const PRECARGAS = `<link rel="preload" as="image" href="/img/fotos/portada-cel-5
      Mientras el sitio es vista previa, recargar la página sí la repite.
    - Cualquier toque, tecla o intento de bajar la salta.
    - Con «reducir movimiento» no aparece (CSS).
+   - Mientras está en pantalla, la página lleva la clase `intro-activa`, que deja en pausa la
+     entrada de la portada (sitio.css). El script la quita cuando la última capa empieza a
+     retirarse, y así los textos entran justo cuando la marea los descubre.
    - Todo el movimiento es CSS. El script solo decide si se muestra, espera a que el logo esté
      cargado para arrancar y la quita al terminar. Si el script no corriera, el CSS la esconde solo.
    El script va dentro de la página para que decida antes del primer pintado; `tools/build.mjs`
@@ -316,7 +443,7 @@ const PRECARGAS = `<link rel="preload" as="image" href="/img/fotos/portada-cel-5
 /* En la vista previa, recargar la página la vuelve a mostrar (para poder revisarla). Ya publicada,
    una vez por visita y nada más. */
 const VISTA = SITIO.publicado ? "" : `&&(performance.getEntriesByType("navigation")[0]||{}).type!=="reload"`;
-const SCRIPT_APERTURA = `(function(){var i=document.getElementById("intro");if(!i)return;var q=function(){i.remove()},s=null;try{s=window.sessionStorage}catch(e){}if(matchMedia("(prefers-reduced-motion: reduce)").matches||(s&&s.getItem("intro")${VISTA})){q();return}try{s&&s.setItem("intro","1")}catch(e){}var f=function(){if(!i.isConnected)return;i.classList.add("salta");setTimeout(q,320)},g=i.querySelector("img"),v=function(){i.classList.remove("espera")};i.classList.add("espera");if(g.complete&&g.naturalWidth)v();else{g.addEventListener("load",v);g.addEventListener("error",q);setTimeout(function(){if(i.classList.contains("espera"))f()},1600)}["pointerdown","keydown","wheel","touchmove"].forEach(function(e){addEventListener(e,f,{once:true,passive:true})});i.addEventListener("animationend",function(e){if(e.animationName==="intro-fin")q()})})();`;
+const SCRIPT_APERTURA = `(function(){var i=document.getElementById("intro");if(!i)return;var q=function(){i.remove()},s=null;try{s=window.sessionStorage}catch(e){}if(matchMedia("(prefers-reduced-motion: reduce)").matches||(s&&s.getItem("intro")${VISTA})){q();return}try{s&&s.setItem("intro","1")}catch(e){}var h=document.documentElement,z=function(){h.classList.remove("intro-activa")};h.classList.add("intro-activa");setTimeout(z,5200);var f=function(){z();if(!i.isConnected)return;i.classList.add("salta");setTimeout(q,320)},g=i.querySelector("img"),v=function(){i.classList.remove("espera")};i.classList.add("espera");if(g.complete&&g.naturalWidth)v();else{g.addEventListener("load",v);g.addEventListener("error",function(){z();q()});setTimeout(function(){if(i.classList.contains("espera"))f()},1600)}["pointerdown","keydown","wheel","touchmove"].forEach(function(e){addEventListener(e,f,{once:true,passive:true})});i.addEventListener("animationstart",function(e){if(e.animationName==="intro-subir"&&e.target.classList.contains("intro-c3"))setTimeout(z,160)});i.addEventListener("animationend",function(e){if(e.animationName==="intro-fin"){z();q()}})})();`;
 const imgApertura = (clase) =>
   `<img class="${clase}" src="/img/logo/will-iam-vertical-560.webp" srcset="${LOGO_APERTURA.srcset}" sizes="${LOGO_APERTURA.sizes}" width="300" height="287" alt="" decoding="sync">`;
 const APERTURA = `<div class="intro" id="intro" aria-hidden="true">
@@ -337,7 +464,7 @@ export function inicio(L, v) {
     precargas: PRECARGAS,
     apertura: APERTURA,
     sobrePortada: true,
-    cuerpo: [portada(L), confianza(L), grupos(L), pesca(L), pedidos(L), sobre(L), plan(L), pasos(L), preguntas(L)].join("\n"),
+    cuerpo: [moldesPlaya(), portada(L), confianza(L), grupos(L), pesca(L), catamaranes(L), pedidos(L), sobre(L), plan(L), pasos(L), preguntas(L)].join("\n"),
   });
 }
 

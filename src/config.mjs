@@ -23,13 +23,19 @@ export const SITIO = {
   redes: {
     instagram: "https://www.instagram.com/will_iamfishingcr/",
     facebook: "https://www.facebook.com/willimfishing/",
+    /* TikTok: falta que Will confirme si tiene cuenta y cuál es. Vacío = en la vista previa sale
+       el carrusel con «Cuenta por confirmar»; con el sitio publicado, ese carrusel no sale. */
+    tiktok: "",
   },
 
-  /* Google: 5,0 con 15 opiniones (comprobado el 2026-12-07). El enlace abre su ficha. */
+  /* Google: 5,0 con 16 opiniones (comprobado el 2026-12-18). `url` abre su ficha y `resena`
+     abre directo el formulario para dejar una opinión; los dos usan el identificador de la ficha. */
   google: {
     nota: "5.0",
-    opiniones: 15,
-    url: "https://www.google.com/maps/search/?api=1&query=Will+I+am+Fishing+Charters+and+Tours+Tamarindo+Costa+Rica",
+    opiniones: 16,
+    lugar: "ChIJ_zHgibY5no8Rn_eQAC9tjnc",
+    url: "https://www.google.com/maps/place/?q=place_id:ChIJ_zHgibY5no8Rn_eQAC9tjnc",
+    resena: "https://search.google.com/local/writereview?placeid=ChIJ_zHgibY5no8Rn_eQAC9tjnc",
   },
 
   anios: 8,          // «8+ years», de su ficha de FishingBooker

@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { SITIO } from "../src/config.mjs";
 import { inicio, noEncontrada } from "../src/plantillas/inicio.mjs";
 import { direccion } from "../src/plantillas/base.mjs";
+import { MUESTRA } from "../src/contenido/redes.mjs";
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SALIDA = resolve(RAIZ, process.argv[2] || "_site");
@@ -88,6 +89,18 @@ if (errores.length) {
   process.exit(1);
 }
 
+/* --- Videos de las redes ---
+   La página pide /redes.json para pintar los carruseles de «Sobre Will». Mientras las cuentas no
+   estén conectadas, sale con los videos de muestra; el conector lo reemplaza con los reales. */
+try {
+  const redes = conHuellas(JSON.stringify(MUESTRA));
+  for (const m of redes.matchAll(/"img":"(\/[^"?]+)/g)) if (!existsSync(join(SALIDA, m[1]))) throw new Error(`falta ${m[1]}`);
+  writeFileSync(join(SALIDA, "redes.json"), redes);
+} catch (e) {
+  console.error(`redes.json: ${e.message}`);
+  process.exit(1);
+}
+
 /* --- sitemap.xml y robots.txt --- */
 const hoy = new Date().toISOString().slice(0, 10);
 const enMapa = PAGINAS.filter((p) => p.enMapa);
@@ -125,6 +138,8 @@ writeFileSync(
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'${[...huellasScript].map((h) => " " + h).join("")}; media-src 'self'; font-src 'self'; form-action https://wa.me; base-uri 'self'; frame-ancestors 'self'
 ${SITIO.publicado ? "" : "  X-Robots-Tag: noindex, nofollow, noarchive\n"}
+/redes.json
+  Cache-Control: public, max-age=300
 /css/*
   Cache-Control: ${UN_ANIO}
 /js/*

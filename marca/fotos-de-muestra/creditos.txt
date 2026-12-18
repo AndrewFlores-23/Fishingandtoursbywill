@@ -5,5 +5,6 @@ atardecer.jpg  https://images.unsplash.com/photo-1604064412467-af16406b5ba5
 surf.jpg       https://images.unsplash.com/photo-1502933691298-84fc14542831
 barbacoa.jpg   https://images.unsplash.com/photo-1530543080725-3bb810c45165
 
-El video de la portada (estatico/video/portada-*) es un montaje de estas tres fotos,
-hecho con tools/montaje-de-muestra.sh.
+El video de la portada ya NO sale de estas fotos: desde el 2026-12-18 es un montaje de las fotos
+reales de Will (marca/fotos-de-will/, tools/montaje-de-will.py). tools/montaje-de-muestra.sh
+queda solo como referencia.

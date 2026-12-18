@@ -100,12 +100,16 @@ def portada():
     mientras el video carga. Computadora en 16:9 y celular en 4:5, recorte del centro."""
     print("Portada")
     im = Image.open(os.path.join(RAIZ, "marca", "video", "portada-cuadro.png")).convert("RGB")
-    guardar_webp(im.resize((1280, 720), Image.LANCZOS), os.path.join(FOTOS, "portada-1280.webp"), 70)
-    guardar_webp(im.resize((640, 360), Image.LANCZOS), os.path.join(FOTOS, "portada-640.webp"), 70)
-    ancho = round(im.size[1] * 4 / 5)
-    izq = (im.size[0] - ancho) // 2
-    cel = im.crop((izq, 0, izq + ancho, im.size[1])).resize((576, 720), Image.LANCZOS)
-    guardar_webp(cel, os.path.join(FOTOS, "portada-cel-576.webp"), 70)
+    guardar_webp(im.resize((1280, 720), Image.LANCZOS), os.path.join(FOTOS, "portada-1280.webp"), 60)
+    guardar_webp(im.resize((640, 360), Image.LANCZOS), os.path.join(FOTOS, "portada-640.webp"), 60)
+    propio = os.path.join(RAIZ, "marca", "video", "portada-cuadro-cel.png")
+    if os.path.exists(propio):   # el celular tiene su propio video vertical
+        cel = Image.open(propio).convert("RGB").resize((576, 720), Image.LANCZOS)
+    else:
+        ancho = round(im.size[1] * 4 / 5)
+        izq = (im.size[0] - ancho) // 2
+        cel = im.crop((izq, 0, izq + ancho, im.size[1])).resize((576, 720), Image.LANCZOS)
+    guardar_webp(cel, os.path.join(FOTOS, "portada-cel-576.webp"), 60)
 
 
 def compartir():

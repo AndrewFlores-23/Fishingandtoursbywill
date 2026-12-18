@@ -16,6 +16,7 @@ export const META = {
 export const MENU = [
   { id: "tours", en: "Tours", es: "Tours" },
   { id: "fishing", en: "Fishing", es: "Pesca" },
+  { id: "catamarans", en: "Catamarans", es: "Catamaranes" },
   { id: "about", en: "About Will", es: "Sobre Will" },
   { id: "contact", en: "Contact", es: "Contacto" },
 ];
@@ -28,8 +29,8 @@ export const TEXTO = {
   idioma: { en: "Language", es: "Idioma" },
   whatsapp: { en: "Chat on WhatsApp", es: "Escribir por WhatsApp" },
   vistaPrevia: {
-    en: "Vista previa en construcción · las fotos y el video son de muestra",
-    es: "Vista previa en construcción · las fotos y el video son de muestra",
+    en: "Vista previa en construcción · las fotos de los tours son de muestra",
+    es: "Vista previa en construcción · las fotos de los tours son de muestra",
   },
 };
 
@@ -47,8 +48,6 @@ export const PORTADA = {
   insigniaLugar: "Tamarindo, Costa Rica",
   boton1: { en: "See all tours", es: "Ver los tours" },
   boton2: { en: "Plan my trip", es: "Planear mi viaje" },
-  pausar: { en: "Pause background video", es: "Pausar el video de fondo" },
-  reanudar: { en: "Play background video", es: "Reanudar el video de fondo" },
   alt: {
     en: "A small fishing boat heading out at sunset off the coast of Tamarindo",
     es: "Un bote de pesca saliendo al atardecer frente a la costa de Tamarindo",
@@ -76,7 +75,7 @@ export const RESERVA = {
 };
 
 export const CONFIANZA = [
-  { valor: { en: "5.0 ★", es: "5,0 ★" }, texto: { en: "on Google, 15 reviews", es: "en Google, 15 opiniones" } },
+  { valor: { en: "5.0 ★", es: "5,0 ★" }, texto: { en: "on Google, 16 reviews", es: "en Google, 16 opiniones" } },
   { valor: { en: "8+ years", es: "8+ años" }, texto: { en: "guiding in Tamarindo", es: "guiando en Tamarindo" } },
   { valor: { en: "Our own boat", es: "Bote propio" }, texto: { en: "the Poseidon, 25 ft", es: "el Poseidon, 25 pies" } },
   { valor: { en: "WhatsApp", es: "WhatsApp" }, texto: { en: "Will answers personally", es: "Will responde en persona" } },
@@ -177,14 +176,38 @@ export const PESCA = {
   },
 };
 
+/* Catamaranes: sección aparte que pidió Will (2026-12-18). Solo dice lo confirmado: que los
+   reserva con operadores de la zona y que hay salida al atardecer. Faltan los botes, los
+   horarios, qué incluye y los precios; cuando Will los mande, se quita `pronto`. */
+export const CATAMARANES = {
+  ceja: { en: "Catamarans", es: "Catamaranes" },
+  titulo: { en: "A day on the water, by catamaran.", es: "Un día en el mar, en catamarán." },
+  intro: {
+    en: "Will books catamaran trips off Tamarindo with local operators he trusts, the sunset sail included. Send him your date and how many are coming, and he tells you which boats have room.",
+    es: "Will reserva salidas en catamarán frente a Tamarindo con operadores de la zona en los que confía, incluida la del atardecer. Envíele su fecha y cuántos vienen, y él le dice qué botes tienen cupo.",
+  },
+  boton: { en: "Ask about catamarans", es: "Consultar por catamaranes" },
+  pronto: { en: "Boats, schedules and prices coming soon", es: "Botes, horarios y precios pronto" },
+};
+
 /* Los más pedidos: tours que nombran sus opiniones y su catálogo. Sin precio ni duración hasta
    que Will llene el formulario. */
 export const PEDIDOS = {
-  ceja: { en: "Most requested", es: "Los más pedidos" },
+  ceja: { en: "Most popular", es: "Los más elegidos" },
   titulo: { en: "The tours guests ask Will for.", es: "Los tours que más le piden a Will." },
   pedir: { en: "Ask Will", es: "Consultar" },
+  primero: { en: "No. 1 · Most requested", es: "N.º 1 · El más pedido" },
+  /* El orden de la lista ES el puesto: el primero sale grande, con foto. Hoy está puesto a mano,
+     con lo que nombran sus opiniones y su catálogo. Cuando exista el sistema de reservas, este
+     orden debe salir de lo que la gente de verdad reserva. */
   lista: [
-    { nombre: { en: "Sunset catamaran", es: "Catamarán al atardecer" }, grupo: "ocean" },
+    {
+      nombre: { en: "Sunset catamaran", es: "Catamarán al atardecer" },
+      grupo: "ocean",
+      foto: "atardecer",
+      posicion: "50% 62%",
+      alt: { en: "Sunset over the Pacific with a small boat crossing the water", es: "Atardecer sobre el Pacífico con un bote cruzando el agua" },
+    },
     { nombre: { en: "ATV & UTV tours", es: "Tours en cuadraciclo y UTV" }, grupo: "adventure" },
     { nombre: { en: "Rincón de la Vieja adventure combo", es: "Combo de aventura en Rincón de la Vieja" }, grupo: "volcanoes" },
     { nombre: { en: "Río Celeste", es: "Río Celeste" }, grupo: "volcanoes" },
@@ -193,7 +216,7 @@ export const PEDIDOS = {
   ],
 };
 
-/* Sobre Will + opiniones. Los temas salen de lo que repiten sus 15 opiniones de Google; las
+/* Sobre Will + opiniones. Los temas salen de lo que repiten sus opiniones de Google; las
    frases textuales se agregan cuando Will las apruebe. */
 export const SOBRE = {
   ceja: { en: "About Will", es: "Sobre Will" },
@@ -209,7 +232,7 @@ export const SOBRE = {
     },
   ],
   nota: { en: "5.0", es: "5,0" },
-  opiniones: { en: "15 Google reviews, every one of them five stars", es: "15 opiniones en Google, todas de cinco estrellas" },
+  opiniones: { en: "16 Google reviews, every one of them five stars", es: "16 opiniones en Google, todas de cinco estrellas" },
   temasTitulo: { en: "What guests mention most", es: "Lo que más mencionan sus clientes" },
   temas: [
     { en: "Will's personal attention", es: "La atención personal de Will" },
@@ -219,7 +242,6 @@ export const SOBRE = {
     { en: "Friendly local guides", es: "Guías locales y amables" },
     { en: "Plenty of fish", es: "Mucha pesca" },
   ],
-  boton: { en: "Read the reviews on Google", es: "Leer las opiniones en Google" },
   logoAlt: { en: "Will I Am logo, Tamarindo", es: "Logo de Will I Am, Tamarindo" },
 };
 
